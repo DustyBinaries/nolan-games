@@ -8,6 +8,7 @@
 - [x] Memory game (Simon)
 - [x] Pacman
 - [x] Tetris
+- [x] Angry birds
 
 ## Educational games
 

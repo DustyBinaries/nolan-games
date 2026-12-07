@@ -1,0 +1,4 @@
+android-froyo-sdk/
+build/
+*.apk
+*.keystore

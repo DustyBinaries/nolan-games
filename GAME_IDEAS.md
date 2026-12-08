@@ -9,6 +9,7 @@
 - [x] Pacman
 - [x] Tetris
 - [x] Angry birds
+- [x] River Raid
 - [x] Sokoban for kids
 - [ ] Paranoid
 

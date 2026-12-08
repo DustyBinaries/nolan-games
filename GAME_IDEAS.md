@@ -14,6 +14,7 @@
 - [x] Breakout
 - [x] Drawing and coloring app
 - [x] Resta Um (peg solitaire)
+- [x] Resta Um (peg solitaire)
 - [x] Sliding puzzle (8 and 15 puzzle)
 - [ ] Jogo da forca
 

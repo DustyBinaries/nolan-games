@@ -11,7 +11,8 @@
 - [x] Angry birds
 - [x] River Raid
 - [x] Sokoban for kids
-- [ ] Breakout
+- [x] Breakout
+- [x] Drawing and coloring app
 
 ## Educational games
 

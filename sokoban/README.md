@@ -11,7 +11,7 @@ Controls on the GT-I5500B:
 Gameplay choices:
 - Nothing can be lost: no timer, no move limit, no game over. Undo has no limit, and the box he pushed into a
   corner comes back with it. The level number is the only text, so he can play without reading.
-- 13 hand-made levels, from a single push to a few puzzles. Each one was checked with a solver, so all of them
+- 15 hand-made levels, from a single straight push to a few real puzzles. Each one was checked with a solver, so all of them
   are solvable. They live in Levels.java if you want to add more (# wall, . star, $ box, @ puppy, * box on a
   star).
 - Progress: the levels he has unlocked and the level he's on are saved on the phone. After the last one it starts

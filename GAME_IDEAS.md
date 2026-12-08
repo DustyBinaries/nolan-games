@@ -11,7 +11,7 @@
 - [x] Angry birds
 - [x] River Raid
 - [x] Sokoban for kids
-- [ ] Paranoid
+- [ ] Breakout
 
 ## Educational games
 

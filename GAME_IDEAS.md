@@ -9,6 +9,8 @@
 - [x] Pacman
 - [x] Tetris
 - [x] Angry birds
+- [x] Sokoban for kids
+- [ ] Paranoid
 
 ## Educational games
 

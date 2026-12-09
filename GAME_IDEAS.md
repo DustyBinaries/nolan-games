@@ -4,7 +4,6 @@
 - [x] Piano
 - [x] Drums
 - [x] Flappy bird
-- [ ] 2d minecraft ?
 - [x] Memory game (Simon)
 - [x] Pacman
 - [x] Tetris
@@ -17,6 +16,10 @@
 - [x] Sliding puzzle (8 and 15 puzzle)
 - [ ] Jogo da forca
 - [x] Torre de Hanoi
+- [x] Bomberman
+- [ ] Asteroids
+- [x] Gravidade (tilt maze, accelerometer)
+- [x] Craft (Minecraft-style creative sandbox, 3D)
 
 ## Educational games
 

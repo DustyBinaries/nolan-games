@@ -32,3 +32,13 @@ This device has hardware buttons:
 - search
 - call and cancel call buttons
 - volume
+- D-pad
+
+Hardware/software specs (verified via adb):
+- OS: Android 2.2 (Froyo), API 8, build VJJP7
+- CPU: ARM1136 (ARMv6, `armeabi` only, VFP, no NEON), ~600 MHz, Qualcomm MSM7227 (`msm7k`)
+- GPU: Qualcomm Adreno 200 (`libGLESv1_CM_adreno200.so`, `libGLESv2_adreno200.so`)
+- OpenGL ES: 2.0 (`ro.opengles.version` = 0x20000), ES 1.x also available
+- RAM: ~184 MB total (~10 MB free at idle); Dalvik heap limit 24 MB per app
+- Screen: 240x320 (QVGA), 120 dpi (ldpi), portrait
+- 3D: feasible with `GLSurfaceView` + raw GLES10/GLES20 (no engine libs); keep scenes low-poly, small power-of-two textures, avoid per-frame allocations

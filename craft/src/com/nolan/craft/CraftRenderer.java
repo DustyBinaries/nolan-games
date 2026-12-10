@@ -83,6 +83,8 @@ final class CraftRenderer implements GLSurfaceView.Renderer {
         gl.glEnable(GL10.GL_CULL_FACE);
         gl.glCullFace(GL10.GL_BACK);
         gl.glDisable(GL10.GL_DITHER);
+        gl.glEnable(GL10.GL_ALPHA_TEST);            // glass: transparent pixels are discarded, no sorting needed
+        gl.glAlphaFunc(GL10.GL_GREATER, 0.5f);
         gl.glHint(GL10.GL_PERSPECTIVE_CORRECTION_HINT, GL10.GL_FASTEST);
         gl.glEnable(GL10.GL_FOG);
         gl.glFogf(GL10.GL_FOG_MODE, GL10.GL_LINEAR);

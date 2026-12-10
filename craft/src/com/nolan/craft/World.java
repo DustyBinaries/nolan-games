@@ -14,7 +14,8 @@ import java.util.Random;
 final class World {
     static final int W = 64, D = 64, H = 24;
 
-    static final int AIR = 0, GRASS = 1, DIRT = 2, STONE = 3, SAND = 4, WOOD = 5, LEAVES = 6, PLANKS = 7;
+    static final int AIR = 0, GRASS = 1, DIRT = 2, STONE = 3, SAND = 4, WOOD = 5, LEAVES = 6, PLANKS = 7,
+            BRICK = 8, GLASS = 9;
 
     private static final int MAGIC = 0x43524631;
 

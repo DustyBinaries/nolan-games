@@ -24,6 +24,10 @@ final class Chunk {
         {{0, 0, 0}, {1, 0, 0}, {1, 0, 1}, {0, 0, 1}},
         {{0, 0, 1}, {1, 0, 1}, {1, 1, 1}, {0, 1, 1}},
         {{1, 0, 0}, {0, 0, 0}, {0, 1, 0}, {1, 1, 0}}};
+    /** Blocks you can see through: faces of neighbouring blocks stay visible next to them. */
+    private static final boolean[] CLEAR = new boolean[16];
+    static { CLEAR[World.AIR] = true; CLEAR[World.GLASS] = true; }
+
     private static final int[] SHADE = {204, 204, 255, 128, 166, 166};
     // corner texture offsets inside a 1024-unit tile, inset slightly to avoid bleeding
     private static final int[] QU = {3, 1021, 1021, 3};
@@ -54,12 +58,13 @@ final class Chunk {
                     if (b == World.AIR) continue;
                     int lx = x - x0, lz = z - z0;
                     // outside the world counts as air (except below it); neighbours read straight from the array
-                    if (x == W - 1 || bl[i + 1] == 0) face(lx, y, lz, 0, Atlas.tile(b, 0));
-                    if (x == 0 || bl[i - 1] == 0) face(lx, y, lz, 1, Atlas.tile(b, 1));
-                    if (y == H - 1 || bl[i + WD] == 0) face(lx, y, lz, 2, Atlas.tile(b, 2));
-                    if (y > 0 && bl[i - WD] == 0) face(lx, y, lz, 3, Atlas.tile(b, 3));
-                    if (z == D - 1 || bl[i + W] == 0) face(lx, y, lz, 4, Atlas.tile(b, 4));
-                    if (z == 0 || bl[i - W] == 0) face(lx, y, lz, 5, Atlas.tile(b, 5));
+                    // a face shows when the neighbour is see-through and not the same block (no glass-glass faces)
+                    if (x == W - 1 || (CLEAR[bl[i + 1]] && bl[i + 1] != b)) face(lx, y, lz, 0, Atlas.tile(b, 0));
+                    if (x == 0 || (CLEAR[bl[i - 1]] && bl[i - 1] != b)) face(lx, y, lz, 1, Atlas.tile(b, 1));
+                    if (y == H - 1 || (CLEAR[bl[i + WD]] && bl[i + WD] != b)) face(lx, y, lz, 2, Atlas.tile(b, 2));
+                    if (y > 0 && CLEAR[bl[i - WD]] && bl[i - WD] != b) face(lx, y, lz, 3, Atlas.tile(b, 3));
+                    if (z == D - 1 || (CLEAR[bl[i + W]] && bl[i + W] != b)) face(lx, y, lz, 4, Atlas.tile(b, 4));
+                    if (z == 0 || (CLEAR[bl[i - W]] && bl[i - W] != b)) face(lx, y, lz, 5, Atlas.tile(b, 5));
                 }
             }
         }

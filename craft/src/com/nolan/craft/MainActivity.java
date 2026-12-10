@@ -10,19 +10,23 @@ import android.os.Handler;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public class MainActivity extends Activity {
     private GLSurfaceView view;
     private CraftRenderer renderer;
     private TextView hud;
-    private ImageView swatch;
+    private final ImageView[] slots = new ImageView[PALETTE_SIZE];
     private Bitmap atlas;
+    private static final int PALETTE_SIZE = 9;
+    /** The hotbar: one slot per entry. Tap a slot, or press Menu for the next one. */
     private static final int[] PALETTE = {World.GRASS, World.DIRT, World.STONE, World.SAND,
-            World.WOOD, World.LEAVES, World.PLANKS};
+            World.WOOD, World.LEAVES, World.PLANKS, World.BRICK, World.GLASS};
     private int paletteIdx;
     private final Handler handler = new Handler();
     private float lastX, lastY;
@@ -59,12 +63,26 @@ public class MainActivity extends Activity {
         root.addView(cross, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
 
         atlas = Atlas.build();
-        swatch = new ImageView(this);
-        swatch.setBackgroundColor(Color.WHITE);
-        swatch.setPadding(2, 2, 2, 2);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(52, 52, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-        lp.bottomMargin = 6;
-        root.addView(swatch, lp);
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        final int ts = Atlas.TS;
+        for (int i = 0; i < PALETTE.length; i++) {
+            int tile = Atlas.tile(PALETTE[i], 4);
+            ImageView slot = new ImageView(this);
+            slot.setImageBitmap(Bitmap.createBitmap(atlas, (tile % Atlas.TILES) * ts, (tile / Atlas.TILES) * ts, ts, ts));
+            slot.setPadding(3, 3, 3, 3);
+            final int idx = i;
+            slot.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { selectBlock(idx); }
+            });
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ts + 6, ts + 6);
+            sp.leftMargin = sp.rightMargin = 1;
+            bar.addView(slot, sp);
+            slots[i] = slot;
+        }
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        lp.bottomMargin = 4;
+        root.addView(bar, lp);
         selectBlock(0);
         setContentView(root);
     }
@@ -74,12 +92,10 @@ public class MainActivity extends Activity {
 
     private void selectBlock(int idx) {
         paletteIdx = (idx + PALETTE.length) % PALETTE.length;
-        int block = PALETTE[paletteIdx];
-        renderer.selected = block;
-        int tile = Atlas.tile(block, 4);
-        int ts = Atlas.TS;
-        Bitmap t = Bitmap.createBitmap(atlas, (tile % Atlas.TILES) * ts, (tile / Atlas.TILES) * ts, ts, ts);
-        swatch.setImageBitmap(Bitmap.createScaledBitmap(t, 48, 48, false));
+        renderer.selected = PALETTE[paletteIdx];
+        for (int i = 0; i < slots.length; i++) {
+            slots[i].setBackgroundColor(i == paletteIdx ? Color.WHITE : 0x88000000);   // selected slot is highlighted
+        }
     }
 
     private static int bit(int keyCode) {

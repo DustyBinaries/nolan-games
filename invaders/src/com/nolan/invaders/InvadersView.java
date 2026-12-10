@@ -15,7 +15,7 @@ import java.util.Random;
 
 /**
  * Space Invaders. Drawn in a virtual space that is VW units wide (height depends on the screen),
- * scaled to fit. The ship fires automatically so a young player only has to steer.
+ * scaled to fit. The ship fires while D-pad center (or the touchscreen) is held.
  */
 public class InvadersView extends View {
     private static final int READY = 0, RUNNING = 1, PAUSED = 2, OVER = 3;
@@ -52,7 +52,7 @@ public class InvadersView extends View {
 
     // player
     private float shipX, targetX, shipY;
-    private boolean left, right, touching;
+    private boolean left, right, touching, firing;
     private int fireCd, respawn, invuln, lives;
     // bullets
     private final float[] shotX = new float[MAX_SHOTS], shotY = new float[MAX_SHOTS];
@@ -196,7 +196,7 @@ public class InvadersView extends View {
         if (targetX > VW - 12) targetX = VW - 12;
 
         if (fireCd > 0) fireCd--;
-        else if (banner < 30) {
+        else if (banner < 30 && (firing || touching)) {
             for (int i = 0; i < MAX_SHOTS; i++) {
                 if (!shotOn[i]) {
                     shotOn[i] = true;
@@ -421,6 +421,9 @@ public class InvadersView extends View {
             case KeyEvent.KEYCODE_DPAD_LEFT: left = true; return true;
             case KeyEvent.KEYCODE_DPAD_RIGHT: right = true; return true;
             case KeyEvent.KEYCODE_DPAD_CENTER:
+                firing = true;
+                if (state != RUNNING) action();
+                return true;
             case KeyEvent.KEYCODE_DPAD_UP:
             case KeyEvent.KEYCODE_SEARCH:
             case KeyEvent.KEYCODE_MENU:
@@ -436,6 +439,7 @@ public class InvadersView extends View {
     public boolean onKeyUp(int code, KeyEvent e) {
         if (code == KeyEvent.KEYCODE_DPAD_LEFT) { left = false; return true; }
         if (code == KeyEvent.KEYCODE_DPAD_RIGHT) { right = false; return true; }
+        if (code == KeyEvent.KEYCODE_DPAD_CENTER) { firing = false; return true; }
         return super.onKeyUp(code, e);
     }
 
@@ -598,8 +602,8 @@ public class InvadersView extends View {
         if (state == READY) {
             text(c, "SPACE", VW / 2, H * 0.32f, 34, Color.rgb(120, 255, 90));
             text(c, "INVADERS", VW / 2, H * 0.32f + 32, 34, Color.rgb(90, 220, 255));
-            text(c, "Slide to move,", VW / 2, H * 0.62f, 15, Color.WHITE);
-            text(c, "ship shoots by itself!", VW / 2, H * 0.62f + 18, 15, Color.WHITE);
+            text(c, "D-pad: move, center = fire", VW / 2, H * 0.62f, 15, Color.WHITE);
+            text(c, "Touch: slide to move+fire", VW / 2, H * 0.62f + 18, 15, Color.WHITE);
             text(c, "Tap to start", VW / 2, H * 0.62f + 46, 17, Color.rgb(255, 220, 60));
             if (best > 0) text(c, "Best: " + best, VW / 2, H * 0.62f + 66, 13, Color.rgb(150, 200, 255));
         } else if (state == PAUSED) {

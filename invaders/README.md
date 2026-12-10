@@ -1,7 +1,6 @@
 Space Invaders for the GT-I5500B.
 
-Controls: slide a finger anywhere on the screen to steer the ship, or use D-pad left/right. The ship fires by
-itself, so there is no fire button. Tap (or D-pad center, search, menu) to start, resume or retry. The game
+Controls: slide a finger anywhere on the screen to steer the ship, or use D-pad left/right. The ship fires only while D-pad center is held (or while touching the screen). Tap (or D-pad center, search, menu) to start, resume or retry. The game
 autopauses if the app leaves the foreground.
 
 Gameplay choices: 3 lives, a short respawn grace period, slow early waves that speed up gradually, bunkers that

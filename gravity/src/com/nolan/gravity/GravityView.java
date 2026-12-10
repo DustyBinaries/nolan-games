@@ -23,7 +23,7 @@ public class GravityView extends View {
     private static final float W = 240, H = 360;
     private static final int COLS = 12, ROWS = 16;
     private static final float T = 20, MY = 34, R = 7;
-    private static final float MAX_TILT = 5f, ACCEL = 0.055f, FRICTION = 0.975f, MAX_SPEED = 5f, BOUNCE = 0.35f;
+    private static final float MAX_TILT = 5f, ACCEL = 0.13f, FRICTION = 0.96f, MAX_SPEED = 6.5f, BOUNCE = 0.35f;
     private static final int SUB = 4;
 
     // # wall, . floor, o hole, * star, S start, G goal. Every level has exactly 3 stars.
@@ -250,8 +250,8 @@ public class GravityView extends View {
         frame++;
         stateT++;
         // smooth the sensor a little so the ball doesn't jitter
-        fx += (rawX - fx) * 0.35f;
-        fy += (rawY - fy) * 0.35f;
+        fx += (rawX - fx) * 0.5f;
+        fy += (rawY - fy) * 0.5f;
 
         if (state == READY) {
             // hold the phone the way you like: the average of the last second is "flat"
@@ -323,8 +323,8 @@ public class GravityView extends View {
 
     private static float clamp(float v, float m) { return v < -m ? -m : v > m ? m : v; }
     private static float dead(float v) {
-        if (v > 0.4f) return v - 0.4f;
-        if (v < -0.4f) return v + 0.4f;
+        if (v > 0.3f) return v - 0.3f;
+        if (v < -0.3f) return v + 0.3f;
         return 0;
     }
     private static float dist(float ax, float ay, float bx, float by) {

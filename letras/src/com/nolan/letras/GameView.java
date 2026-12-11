@@ -40,6 +40,11 @@ public class GameView extends View {
     private boolean locked;      // true while waiting to move on to the next round
     private int lastWord = -1;
 
+    // Spaced repetition: each word has a box 0..MAX_BOX per game (saved). Higher box = shown less often.
+    private static final int MAX_BOX = 5;
+    private int[] box = new int[Words.LIST.length];
+    private boolean failed;      // a mistake was made in the current round
+
     // Sons das Letras
     private int target;
     private final int[] options = new int[3];
@@ -97,8 +102,9 @@ public class GameView extends View {
     private void startRound() {
         handler.removeCallbacks(nextRound);
         locked = false;
-        int w;
-        do { w = rnd.nextInt(Words.LIST.length); } while (w == lastWord);
+        loadBoxes();
+        failed = false;
+        int w = pickWord();
         lastWord = w;
         if (mode == SOUNDS) {
             target = w;
@@ -134,6 +140,32 @@ public class GameView extends View {
             sfx.say("word_" + word.toLowerCase());
         }
         invalidate();
+    }
+
+    private String boxKey(int i) { return (mode == SOUNDS ? "s_" : "b_") + Words.LIST[i]; }
+
+    private void loadBoxes() {
+        for (int i = 0; i < box.length; i++) box[i] = prefs.getInt(boxKey(i), 0);
+    }
+
+    /** Weighted random pick: weight 32 for box 0 down to 1 for box 5, never the previous word. */
+    private int pickWord() {
+        int total = 0;
+        for (int i = 0; i < box.length; i++) if (i != lastWord) total += 32 >> box[i];
+        int roll = rnd.nextInt(total);
+        for (int i = 0; i < box.length; i++) {
+            if (i == lastWord) continue;
+            roll -= 32 >> box[i];
+            if (roll < 0) return i;
+        }
+        return 0;
+    }
+
+    /** Right first time moves the word up one box; any mistake drops it back by two. */
+    private void record(int w) {
+        int b = failed ? Math.max(0, box[w] - 2) : Math.min(MAX_BOX, box[w] + 1);
+        box[w] = b;
+        prefs.edit().putInt(boxKey(w), b).commit();
     }
 
     private void addStar() {
@@ -180,6 +212,7 @@ public class GameView extends View {
                 if (i == correctPos) {
                     solved = true;
                     locked = true;
+                    record(target);
                     addStar();
                     sfx.sfx("ok");
                     handler.postDelayed(new Runnable() {
@@ -188,6 +221,7 @@ public class GameView extends View {
                     handler.postDelayed(nextRound, 2800);
                 } else {
                     wrong[i] = true;
+                    failed = true;
                     sfx.sfx("no");
                 }
                 invalidate();
@@ -209,6 +243,7 @@ public class GameView extends View {
                     pos++;
                     if (pos == word.length()) {
                         locked = true;
+                        record(lastWord);
                         addStar();
                         sfx.sfx("win");
                         handler.postDelayed(new Runnable() {
@@ -220,6 +255,7 @@ public class GameView extends View {
                     }
                 } else {
                     wrongTile = k;
+                    failed = true;
                     sfx.sfx("no");
                     handler.removeCallbacks(clearWrong);
                     handler.postDelayed(clearWrong, 350);

@@ -13,3 +13,7 @@ word_bola.wav ... (lowercase word, no accents) in assets/audio/ and rebuild. Wit
 the synthesized chimes (right, wrong, fanfare).
 
 Build with ./letras/build.sh, or ./letras/build.sh install with the phone plugged in.
+
+Spaced repetition: each word has a box 0-5 per game (saved on the phone as `s_<WORD>` / `b_<WORD>` in prefs "letras").
+Right on the first try moves it up a box; any mistake drops it two boxes. Chance of being shown is 32>>box
+(32, 16, 8, 4, 2, 1), so mastered words still come back, just rarely.

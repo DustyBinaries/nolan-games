@@ -24,4 +24,10 @@ public class MainActivity extends Activity {
         super.onResume();
         view.resume();
     }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        view.release();
+    }
 }

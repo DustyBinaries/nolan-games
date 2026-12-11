@@ -58,6 +58,7 @@ public class BreakoutView extends View {
     private final Paint paint = new Paint();
     private final RectF rect = new RectF();
     private final SharedPreferences prefs;
+    private final Sfx sfx;
 
     private final Handler handler = new Handler() {
         @Override
@@ -71,6 +72,7 @@ public class BreakoutView extends View {
 
     public BreakoutView(Context c) {
         super(c);
+        sfx = new Sfx(c);
         prefs = c.getSharedPreferences("breakout", Context.MODE_PRIVATE);
         best = prefs.getInt("best", 0);
         paint.setAntiAlias(true);
@@ -80,6 +82,8 @@ public class BreakoutView extends View {
         px = W / 2;
         loadLevel();
     }
+
+    public void release() { sfx.release(); }
 
     public void pause() {
         paused = true;
@@ -138,6 +142,7 @@ public class BreakoutView extends View {
 
     private void launch() {
         stuck = false;
+        sfx.play("launch");
         float a = (px - W / 2) / W * 0.5f; // slight aim from paddle position
         dx = a; dy = -1;
         norm();
@@ -195,14 +200,15 @@ public class BreakoutView extends View {
         float sx = dx * sp / n, sy = dy * sp / n;
         for (int i = 0; i < n && state == PLAY && !stuck; i++) {
             bx += sx;
-            if (bx < R) { bx = R; sx = -sx; dx = -dx; }
-            if (bx > W - R) { bx = W - R; sx = -sx; dx = -dx; }
+            if (bx < R) { bx = R; sx = -sx; dx = -dx; sfx.play("wall"); }
+            if (bx > W - R) { bx = W - R; sx = -sx; dx = -dx; sfx.play("wall"); }
             if (hitBricks()) { bx -= sx; sx = -sx; dx = -dx; }
             by += sy;
-            if (by < R + 24) { by = R + 24; sy = -sy; dy = -dy; }
+            if (by < R + 24) { by = R + 24; sy = -sy; dy = -dy; sfx.play("wall"); }
             if (hitBricks()) { by -= sy; sy = -sy; dy = -dy; }
             if (dy > 0 && by + R >= PY && by + R <= PY + PH + 4 && bx > px - pw / 2 - R && bx < px + pw / 2 + R) {
                 by = PY - R;
+                sfx.play("paddle");
                 float off = clamp((bx - px) / (pw / 2 + R), -1, 1);
                 dx = off * 0.95f; dy = -1;
                 norm();
@@ -210,9 +216,11 @@ public class BreakoutView extends View {
             }
             if (by - R > H) {
                 lives--;
+                if (lives > 0) sfx.play("life");
                 wideT = 0; pw = 56;
                 if (lives <= 0) {
                     state = OVER; overT = 0;
+                    sfx.play("over");
                     if (score > best) { best = score; prefs.edit().putInt("best", best).commit(); }
                 } else {
                     resetBall();
@@ -231,6 +239,7 @@ public class BreakoutView extends View {
                 bricks[r][c]--;
                 if (bricks[r][c] == 0) {
                     left--;
+                    sfx.play("brick");
                     score += 10 * (ROWS - r) / 2 + 5;
                     if ((frame * 7 + r * 13 + c * 5) % 6 == 0) {
                         Drop d = new Drop();
@@ -241,8 +250,10 @@ public class BreakoutView extends View {
                     if (left == 0) {
                         state = CLEAR; msgT = 60; msg = "Level " + (level + 1) + " clear!";
                         score += 50;
+                        sfx.play("win");
                     }
                 } else {
+                    sfx.play("hit");
                     score += 2;
                 }
                 return true;
@@ -253,6 +264,7 @@ public class BreakoutView extends View {
 
     private void collect(int type) {
         score += 20;
+        sfx.play("power");
         if (type == 0) { wideT = 450; pw = 84; }
         else if (type == 1) slowT = 360;
         else if (lives < 9) lives++;

@@ -18,4 +18,10 @@ public class MainActivity extends Activity {
         super.onPause();
         view.pause();
     }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        view.release();
+    }
 }

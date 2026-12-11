@@ -74,6 +74,8 @@ public class PacmanView extends View {
     private float frightLeft;
     private int combo;
     private int score, best, lives, level;
+    private final Sfx sfx;
+    private boolean chompAlt;
     private int state = READY;
     private float stateTime;
     private boolean won;       // between levels: "READY" shows next level
@@ -101,6 +103,7 @@ public class PacmanView extends View {
 
     public PacmanView(Context c) {
         super(c);
+        sfx = new Sfx(c);
         prefs = c.getSharedPreferences("pacman", Context.MODE_PRIVATE);
         best = prefs.getInt("best", 0);
         paint.setAntiAlias(true);
@@ -162,6 +165,7 @@ public class PacmanView extends View {
 
     private void start() {
         if (state == OVER) newGame();
+        if (state == READY && !won && lives == 3 && score == 0) sfx.play("start");
         state = RUNNING;
         last = System.nanoTime();
         handler.removeMessages(0);
@@ -230,9 +234,10 @@ public class PacmanView extends View {
         if (d == 0) return;
         dots[pac.y][pac.x] = 0;
         dotsLeft--;
-        if (d == 1) addScore(10);
+        if (d == 1) { addScore(10); chompAlt = !chompAlt; sfx.play(chompAlt ? "chomp1" : "chomp2"); }
         else {
             addScore(50);
+            sfx.play("power");
             frightLeft = Math.max(3f, 7f - level * 0.5f);
             combo = 0;
             for (int i = 0; i < ghosts.length; i++) if (!ghosts[i].inHouse) ghosts[i].fright = true;
@@ -240,12 +245,15 @@ public class PacmanView extends View {
         if (dotsLeft == 0) levelDone();
     }
 
+    public void release() { sfx.release(); }
+
     private void addScore(int n) {
         score += n;
         if (score > best) { best = score; prefs.edit().putInt("best", best).commit(); }
     }
 
     private void levelDone() {
+        sfx.play("win");
         level++;
         loadMaze();
         resetActors();
@@ -308,6 +316,7 @@ public class PacmanView extends View {
             if (dx * dx + dy * dy > 0.5f) continue;
             if (g.fright) {
                 combo++;
+                sfx.play("ghost");
                 addScore(Math.min(1600, 100 << combo));
                 g.fright = false;
                 g.inHouse = true;
@@ -315,6 +324,7 @@ public class PacmanView extends View {
                 g.releaseIn = 2.5f;
             } else {
                 state = DYING;
+                sfx.play("die");
                 stateTime = 0;
                 return;
             }

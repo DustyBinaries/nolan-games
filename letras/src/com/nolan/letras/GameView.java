@@ -19,9 +19,9 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Random;
 
-/** Menu + two games: "Sons das Letras" (which picture starts with this letter) and "Monte a Palavra". */
+/** Menu + three games: "Sons das Letras", "Monte a Palavra" and "Complete a Palavra" (GA_O: pick the missing piece). */
 public class GameView extends View {
-    private static final int MENU = 0, SOUNDS = 1, BUILD = 2;
+    private static final int MENU = 0, SOUNDS = 1, BUILD = 2, COMPLETE = 3;
     private static final int[] PAL = {
         0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF7CB342, 0xFF00ACC1, 0xFF1E88E5, 0xFF8E24AA};
     private static final int BG = 0xFFFFF3C4, INK = 0xFF3E2723;
@@ -58,6 +58,14 @@ public class GameView extends View {
     private boolean[] used;
     private int pos;
     private int wrongTile = -1;
+
+    // Complete a Palavra
+    private String[] parts;          // the word as letters or syllables
+    private int blank;               // index of the missing part
+    private final String[] choices = new String[3];
+    private final boolean[] wrongC = new boolean[3];
+    private int correctC;
+    private boolean filled;
 
     private final Runnable nextRound = new Runnable() {
         public void run() { startRound(); }
@@ -125,6 +133,8 @@ public class GameView extends View {
             options[correctPos] = t;
             for (int i = 0; i < 3; i++) wrong[i] = false;
             sfx.say("letter_" + Character.toLowerCase(letter));
+        } else if (mode == COMPLETE) {
+            startComplete(w);
         } else {
             word = Words.LIST[w];
             tiles = word.toCharArray();
@@ -142,7 +152,51 @@ public class GameView extends View {
         invalidate();
     }
 
-    private String boxKey(int i) { return (mode == SOUNDS ? "s_" : "b_") + Words.LIST[i]; }
+    private static boolean vowel(char ch) { return "AEIOU".indexOf(ch) >= 0; }
+
+    /** Hides one letter or one syllable of the word and builds 3 choices (1 right, 2 distractors). */
+    private void startComplete(int w) {
+        word = Words.LIST[w];
+        String[] syl = Words.SYL[w].split("-");
+        filled = false;
+        String answer;
+        if (syl.length >= 2 && rnd.nextBoolean()) {
+            parts = syl;
+            int n = 0;
+            for (String s : syl) if (s.length() >= 2) n++;
+            do { blank = rnd.nextInt(syl.length); } while (n > 0 && syl[blank].length() < 2);
+            answer = syl[blank];
+        } else {
+            parts = new String[word.length()];
+            for (int i = 0; i < parts.length; i++) parts[i] = word.substring(i, i + 1);
+            blank = rnd.nextInt(parts.length);
+            answer = parts[blank];
+        }
+        choices[0] = answer;
+        int n = 1, tries = 0;
+        while (n < 3) {
+            String o;
+            if (answer.length() == 1) {
+                o = "" + "ABCDEFGHIJLMNOPQRSTUVXZ".charAt(rnd.nextInt(23));
+                if (tries++ < 40 && vowel(o.charAt(0)) != vowel(answer.charAt(0))) continue;
+            } else {
+                String[] s2 = Words.SYL[rnd.nextInt(Words.LIST.length)].split("-");
+                o = s2[rnd.nextInt(s2.length)];
+                if (tries++ < 60 && o.length() != answer.length()) continue;
+            }
+            boolean ok = !o.equals(answer);
+            for (int i = 0; i < n; i++) if (choices[i].equals(o)) ok = false;
+            if (ok) choices[n++] = o;
+        }
+        correctC = rnd.nextInt(3);
+        String t = choices[0];
+        choices[0] = choices[correctC];
+        choices[correctC] = t;
+        for (int i = 0; i < 3; i++) wrongC[i] = false;
+        sfx.say("word_" + word.toLowerCase());
+    }
+
+    private String boxKey(int i) { return (mode == SOUNDS ? "s_" : mode == COMPLETE ? "c_" : "b_") + Words.LIST[i]; }
 
     private void loadBoxes() {
         for (int i = 0; i < box.length; i++) box[i] = prefs.getInt(boxKey(i), 0);
@@ -184,10 +238,10 @@ public class GameView extends View {
     private void tap(float x, float y) {
         int w = getWidth(), h = getHeight();
         if (mode == MENU) {
-            for (int i = 0; i < 2; i++) {
+            for (int i = 0; i < 3; i++) {
                 menuButton(i, r);
                 if (r.contains(x, y)) {
-                    mode = i == 0 ? SOUNDS : BUILD;
+                    mode = i == 0 ? SOUNDS : i == 1 ? BUILD : COMPLETE;
                     sfx.sfx("pop");
                     startRound();
                     return;
@@ -221,6 +275,34 @@ public class GameView extends View {
                     handler.postDelayed(nextRound, 2800);
                 } else {
                     wrong[i] = true;
+                    failed = true;
+                    sfx.sfx("no");
+                }
+                invalidate();
+                return;
+            }
+        } else if (mode == COMPLETE) {
+            picture(r);
+            if (r.contains(x, y)) {                // hear the word again
+                sfx.say("word_" + word.toLowerCase());
+                return;
+            }
+            if (locked) return;
+            for (int i = 0; i < 3; i++) {
+                choiceRect(i, r);
+                if (!r.contains(x, y) || wrongC[i]) continue;
+                if (i == correctC) {
+                    filled = true;
+                    locked = true;
+                    record(lastWord);
+                    addStar();
+                    sfx.sfx("win");
+                    handler.postDelayed(new Runnable() {
+                        public void run() { sfx.say("word_" + word.toLowerCase()); }
+                    }, 900);
+                    handler.postDelayed(nextRound, 3200);
+                } else {
+                    wrongC[i] = true;
                     failed = true;
                     sfx.sfx("no");
                 }
@@ -270,8 +352,8 @@ public class GameView extends View {
 
     private void menuButton(int i, RectF out) {
         int w = getWidth(), h = getHeight();
-        float top = h * (0.32f + i * 0.27f);
-        out.set(w * 0.08f, top, w * 0.92f, top + h * 0.23f);
+        float top = h * (0.27f + i * 0.23f);
+        out.set(w * 0.08f, top, w * 0.92f, top + h * 0.2f);
     }
 
     private void letterCircle(RectF out) {
@@ -291,6 +373,27 @@ public class GameView extends View {
         int w = getWidth(), h = getHeight();
         float s = w * 0.38f, top = h * 0.11f;
         out.set((w - s) / 2, top, (w + s) / 2, top + s);
+    }
+
+    private float unit() {
+        return Math.min(getWidth() * 0.12f, (getWidth() - 24f) / word.length());
+    }
+
+    /** Rectangle of the i-th part of the word (width proportional to its letters). */
+    private void partRect(int i, RectF out) {
+        float u = unit(), gap = 4, total = (parts.length - 1) * gap;
+        for (String s : parts) total += u * s.length();
+        float left = (getWidth() - total) / 2;
+        for (int k = 0; k < i; k++) left += u * parts[k].length() + gap;
+        float top = getHeight() * 0.45f;
+        out.set(left, top, left + u * parts[i].length(), top + u * 1.3f);
+    }
+
+    private void choiceRect(int i, RectF out) {
+        int w = getWidth(), h = getHeight();
+        float gap = w * 0.03f, cw = (w - 4 * gap) / 3;
+        float left = gap + i * (cw + gap), top = h * 0.68f;
+        out.set(left, top, left + cw, top + w * 0.24f);
     }
 
     private float slotW() { return Math.min(getWidth() * 0.16f, (getWidth() - 16f) / word.length() - 4); }
@@ -409,6 +512,7 @@ public class GameView extends View {
         c.drawColor(BG);
         if (mode == MENU) drawMenu(c, w, h);
         else if (mode == SOUNDS) drawSounds(c, w, h);
+        else if (mode == COMPLETE) drawComplete(c, w, h);
         else drawBuild(c, w, h);
     }
 
@@ -420,13 +524,13 @@ public class GameView extends View {
         for (int i = 0; i < title.length(); i++) {
             text(c, title.substring(i, i + 1), x + i * lw, h * 0.17f, size, PAL[i % PAL.length]);
         }
-        String[] names = {"Sons das Letras", "Monte a Palavra"};
-        String[] hints = {"Qual começa com a letra?", "Forme a palavra"};
-        int[] colors = {0xFF1E88E5, 0xFFFB8C00};
-        for (int i = 0; i < 2; i++) {
+        String[] names = {"Sons das Letras", "Monte a Palavra", "Complete a Palavra"};
+        String[] hints = {"Qual começa com a letra?", "Forme a palavra", "Qual parte falta?"};
+        int[] colors = {0xFF1E88E5, 0xFFFB8C00, 0xFF43A047};
+        for (int i = 0; i < 3; i++) {
             menuButton(i, r);
             box(c, r, colors[i], 0, 16);
-            text(c, names[i], w / 2f, r.centerY() - h * 0.025f, w * 0.085f, Color.WHITE);
+            text(c, names[i], w / 2f, r.centerY() - h * 0.025f, w * (i == 2 ? 0.075f : 0.085f), Color.WHITE);
             text(c, hints[i], w / 2f, r.centerY() + h * 0.045f, w * 0.05f, 0xFFFFFFFF);
         }
         star(c, w * 0.14f, h * 0.92f, w * 0.05f);
@@ -453,6 +557,38 @@ public class GameView extends View {
         }
         if (solved) {
             bigWord(c, Words.LIST[target], w / 2f, h * 0.86f, w * 0.14f);
+        }
+    }
+
+    private void drawComplete(Canvas c, int w, int h) {
+        topBar(c);
+        picture(r);
+        box(c, r, Color.WHITE, 0xFFBCAAA4, 14);
+        RectF img = new RectF(r.left + 6, r.top + 6, r.right - 6, r.bottom - 6);
+        drawPicture(c, word, img, 255);
+        for (int i = 0; i < parts.length; i++) {
+            partRect(i, r);
+            if (i != blank) {
+                box(c, r, Color.WHITE, 0xFF7CB342, 8);
+                text(c, parts[i], r.centerX(), r.centerY(), r.height() * 0.7f, INK);
+            } else if (filled) {
+                box(c, r, 0xFF81C784, 0xFF2E7D32, 8);
+                text(c, parts[i], r.centerX(), r.centerY(), r.height() * 0.7f, INK);
+            } else {
+                box(c, r, 0x66FFFFFF, 0xFFFB8C00, 8);
+                text(c, "?", r.centerX(), r.centerY(), r.height() * 0.7f, 0xFFFB8C00);
+            }
+        }
+        if (filled) {
+            for (int i = 0; i < 5; i++) star(c, w * (0.2f + i * 0.15f), h * 0.64f + (i % 2) * h * 0.02f, w * 0.045f);
+            return;
+        }
+        text(c, "Qual parte falta?", w / 2f, h * 0.63f, w * 0.055f, INK);
+        for (int i = 0; i < 3; i++) {
+            choiceRect(i, r);
+            box(c, r, wrongC[i] ? 0xFFEF9A9A : PAL[(i * 2 + 1) % PAL.length], 0, 10);
+            float size = Math.min(r.height() * 0.6f, r.width() / (choices[i].length() * 0.7f));
+            text(c, choices[i], r.centerX(), r.centerY(), size, Color.WHITE);
         }
     }
 

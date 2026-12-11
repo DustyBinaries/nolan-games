@@ -4,6 +4,7 @@ Letras: literacy games for Nolan, in Portuguese. Portrait, touch only.
   greys out, a right pick shows the word with its first letter in red. Tap the letter to hear it again.
 - Monte a Palavra: a picture and empty slots. He taps the letter tiles in order to spell the word. A wrong tile
   flashes red and stays. Tap the picture to hear the word again.
+- Complete a Palavra: a picture and the word with one letter or syllable missing (GA_O); he picks the missing piece from 3 choices. Syllables are in Words.SYL (same order as LIST).
 - Stars: one per right answer or finished word, saved on the phone. The Back button returns to the menu.
 - Words: one per starting letter (A to Z where Portuguese has a good picture word). Edit src/.../Words.java and
   add assets/img/<word>.png (96x96) to add more. C and Q are never offered together, since both start with a "k" sound.

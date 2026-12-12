@@ -20,14 +20,13 @@
 - [ ] Asteroids
 - [x] Gravidade (tilt maze, accelerometer)
 - [x] Craft (Minecraft-style creative sandbox, 3D)
+- [ ] App sintetizador no estilo Fruit Loops Studio
+- [x] Bichinho (pet that evolves by reading, bichinho/)
 
 ## Educational games
 
 Here are ideas that fit a 6-year-old and this phone (small single-touch screen, no multitouch):
 
-1. Letter Sounds (start here): a big letter appears and he taps the picture that starts with it, from three
-   choices. It's the foundation for reading and is easy to build. I'd draw the pictures with simple shapes or
-   emoji-style art.
 2. Letter Balloons: letters float up and he pops the one that's asked for, like "pop the B". It's fast and fun,
    and it teaches letter recognition.
 3. Build the Word: a picture of a cat shows with empty slots, and he drags or taps the letters C-A-T into place.
@@ -38,9 +37,15 @@ Here are ideas that fit a 6-year-old and this phone (small single-touch screen, 
    sound on every tap. This one is the most work.
 6. [done: snakeletras/] Snake Eats Letters: reuses the snake code. He guides the snake to eat the letters of a word in order. It's a
    cheap way to make a new game from code you already have.
+6b. [done: silaba/] Monte a Sílaba: drag consonant + vowel (B + A = BA) and hear the syllable.
 7. Sight Word Match: a memory-card game with common words like "the", "is" and "you". Sight words are what
    first-grade reading mostly relies on.
-Aqui vão ideias de jogos puzzle para Android, separadas por estilo. Como não tenho acesso a buscas ou à Play Store agora, alguns títulos podem ter mudado ou saído do ar, então vale conferir na loja.
+
+---
+
+Aqui vão ideias de jogos puzzle para Android, separadas por estilo. Como não
+tenho acesso a buscas ou à Play Store agora, alguns títulos podem ter mudado ou
+saído do ar, então vale conferir na loja.
 
 **Lógica e raciocínio**
 - **The Room** (série): quebra-cabeças em caixas misteriosas com mecanismos 3D, ótima ambientação.

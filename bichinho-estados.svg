@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="516" viewBox="0 0 840 516" font-family="'Droid Sans','DejaVu Sans',Arial,sans-serif" font-weight="bold" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Estados do bichinho (crescimento e emoções)</title>
+  <defs>
+    <clipPath id="cell"><rect width="152" height="150" rx="10"/></clipPath>
+
+    <!-- Adulto: corpo sem olhos, boca e braços -->
+    <g id="pet-base" stroke="#2E2A5C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M38 28 Q72 44 76 10 Q62 22 44 12 Z" fill="#7E5CD0"/>
+      <ellipse cx="-40" cy="-6" rx="13" ry="22" transform="rotate(-25 -40 -6)" fill="#FFE08A"/>
+      <ellipse cx="40" cy="-6" rx="13" ry="22" transform="rotate(25 40 -6)" fill="#FFE08A"/>
+      <ellipse cx="0" cy="10" rx="46" ry="42" fill="#9B7BE8"/>
+      <ellipse cx="0" cy="26" rx="28" ry="24" fill="#FFE9A8" stroke="none"/>
+      <path d="M-14 22 Q0 28 14 22 M-14 34 Q0 40 14 34" fill="none" stroke="#E8C766" stroke-width="2"/>
+      <ellipse cx="-22" cy="50" rx="15" ry="9" fill="#7E5CD0"/>
+      <ellipse cx="22" cy="50" rx="15" ry="9" fill="#7E5CD0"/>
+      <polygon points="-26,-24 -18,-42 -10,-28" fill="#FFD23F"/>
+      <polygon points="10,-28 18,-42 26,-24" fill="#FFD23F"/>
+      <ellipse cx="-31" cy="10" rx="7" ry="5" fill="#FFB3C7" stroke="none"/>
+      <ellipse cx="31" cy="10" rx="7" ry="5" fill="#FFB3C7" stroke="none"/>
+    </g>
+    <g id="arms-down" stroke="#2E2A5C" stroke-width="2.5" fill="#8B6BE0">
+      <ellipse cx="-46" cy="26" rx="8" ry="10"/>
+      <ellipse cx="46" cy="26" rx="8" ry="10"/>
+    </g>
+    <g id="arms-up" stroke="#2E2A5C" stroke-width="2.5" fill="#8B6BE0">
+      <ellipse cx="-52" cy="4" rx="8" ry="13" transform="rotate(-35 -52 4)"/>
+      <ellipse cx="52" cy="4" rx="8" ry="13" transform="rotate(35 52 4)"/>
+    </g>
+
+    <!-- Olhos -->
+    <g id="eyes-open" stroke="#2E2A5C" stroke-width="2.5">
+      <circle cx="-17" cy="-4" r="11" fill="#FFFFFF"/>
+      <circle cx="17" cy="-4" r="11" fill="#FFFFFF"/>
+      <circle cx="-15" cy="-3" r="5.5" fill="#2E2A5C" stroke="none"/>
+      <circle cx="19" cy="-3" r="5.5" fill="#2E2A5C" stroke="none"/>
+      <circle cx="-13" cy="-6" r="2" fill="#FFFFFF" stroke="none"/>
+      <circle cx="21" cy="-6" r="2" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="eyes-think" stroke="#2E2A5C" stroke-width="2.5">
+      <circle cx="-17" cy="-4" r="11" fill="#FFFFFF"/>
+      <circle cx="17" cy="-4" r="11" fill="#FFFFFF"/>
+      <circle cx="-13" cy="-9" r="5.5" fill="#2E2A5C" stroke="none"/>
+      <circle cx="21" cy="-9" r="5.5" fill="#2E2A5C" stroke="none"/>
+      <circle cx="-11" cy="-11" r="2" fill="#FFFFFF" stroke="none"/>
+      <circle cx="23" cy="-11" r="2" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g id="eyes-happy" fill="none" stroke="#2E2A5C" stroke-width="3.5" stroke-linecap="round">
+      <path d="M-27 -1 Q-17 -14 -7 -1"/>
+      <path d="M7 -1 Q17 -14 27 -1"/>
+    </g>
+    <g id="eyes-sleep" fill="none" stroke="#2E2A5C" stroke-width="3.5" stroke-linecap="round">
+      <path d="M-27 -6 Q-17 3 -7 -6"/>
+      <path d="M7 -6 Q17 3 27 -6"/>
+    </g>
+
+    <!-- Bocas -->
+    <g id="mouth-open" stroke="#2E2A5C" stroke-width="2.5">
+      <ellipse cx="0" cy="18" rx="8" ry="10" fill="#7A2E4E"/>
+      <ellipse cx="0" cy="24" rx="5" ry="3.5" fill="#FF8FAB" stroke="none"/>
+    </g>
+    <g id="mouth-happy" stroke="#2E2A5C" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-13 12 Q0 34 13 12 Z" fill="#7A2E4E"/>
+      <ellipse cx="0" cy="21" rx="5" ry="3" fill="#FF8FAB" stroke="none"/>
+    </g>
+    <path id="mouth-sleep" d="M-6 18 Q0 23 6 18" fill="none" stroke="#2E2A5C" stroke-width="3" stroke-linecap="round"/>
+    <path id="mouth-think" d="M-8 19 Q2 24 10 16" fill="none" stroke="#2E2A5C" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Filhote -->
+    <g id="baby" stroke="#2E2A5C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="-16" cy="40" rx="11" ry="7" fill="#7E5CD0"/>
+      <ellipse cx="16" cy="40" rx="11" ry="7" fill="#7E5CD0"/>
+      <ellipse cx="-38" cy="18" rx="6" ry="8" fill="#8B6BE0"/>
+      <ellipse cx="38" cy="18" rx="6" ry="8" fill="#8B6BE0"/>
+      <ellipse cx="0" cy="8" rx="38" ry="34" fill="#9B7BE8"/>
+      <ellipse cx="0" cy="22" rx="21" ry="16" fill="#FFE9A8" stroke="none"/>
+      <circle cx="-16" cy="-24" r="5" fill="#FFD23F"/>
+      <circle cx="16" cy="-24" r="5" fill="#FFD23F"/>
+      <ellipse cx="-27" cy="10" rx="6" ry="4.5" fill="#FFB3C7" stroke="none"/>
+      <ellipse cx="27" cy="10" rx="6" ry="4.5" fill="#FFB3C7" stroke="none"/>
+      <circle cx="-14" cy="-2" r="12" fill="#FFFFFF"/>
+      <circle cx="14" cy="-2" r="12" fill="#FFFFFF"/>
+      <circle cx="-12" cy="-1" r="7" fill="#2E2A5C" stroke="none"/>
+      <circle cx="16" cy="-1" r="7" fill="#2E2A5C" stroke="none"/>
+      <circle cx="-9.5" cy="-4" r="2.5" fill="#FFFFFF" stroke="none"/>
+      <circle cx="18.5" cy="-4" r="2.5" fill="#FFFFFF" stroke="none"/>
+      <path d="M-6 15 Q0 21 6 15" fill="none"/>
+    </g>
+
+    <!-- Chapéu de mago -->
+    <g id="hat" stroke="#2E2A5C" stroke-width="2.5" stroke-linejoin="round">
+      <polygon points="-20,-28 20,-28 4,-74" fill="#3B3A8F"/>
+      <ellipse cx="0" cy="-28" rx="28" ry="8" fill="#4B49B0"/>
+      <circle cx="-2" cy="-50" r="2.5" fill="#FFD23F" stroke="none"/>
+      <circle cx="6" cy="-38" r="2" fill="#FFD23F" stroke="none"/>
+    </g>
+
+    <g id="apple" stroke="#2E2A5C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 -12 C-8 -20 -26 -14 -24 6 C-22 24 -8 30 0 26 C8 30 22 24 24 6 C26 -14 8 -20 0 -12 Z" fill="#E8403A"/>
+      <path d="M0 -12 Q2 -20 6 -26" fill="none"/>
+      <ellipse cx="11" cy="-20" rx="9" ry="5" transform="rotate(-30 11 -20)" fill="#5BBF4A"/>
+    </g>
+    <polygon id="star" points="0,-8 2.4,-2.5 8,-2.5 3.5,1.2 5.2,7 0,3.6 -5.2,7 -3.5,1.2 -8,-2.5 -2.4,-2.5"/>
+  </defs>
+
+  <rect width="840" height="516" fill="#ECEAF4"/>
+  <text x="20" y="30" font-size="20" fill="#2E2A5C">Estados do bichinho</text>
+  <text x="20" y="48" font-size="12" font-weight="normal" fill="#5A557F">Linha de cima: crescimento. Linha de baixo: emoções do estágio crescido.</text>
+
+  <!-- ============ LINHA 1: CRESCIMENTO (y=64) ============ -->
+  <!-- Ovo -->
+  <g transform="translate(20 64)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#CDEBFF"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#7BD36B"/>
+    <ellipse cx="76" cy="130" rx="34" ry="6" fill="#4EA84A"/>
+    <g stroke="#2E2A5C" stroke-width="3">
+      <ellipse cx="76" cy="84" rx="36" ry="46" fill="#F1ECFF"/>
+      <g stroke="none" fill="#9B7BE8">
+        <circle cx="62" cy="64" r="6"/><circle cx="90" cy="76" r="5"/>
+        <circle cx="68" cy="102" r="7"/><circle cx="92" cy="106" r="4"/>
+      </g>
+    </g>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <!-- Ovo rachando -->
+  <g transform="translate(182 64)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#CDEBFF"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#7BD36B"/>
+    <ellipse cx="76" cy="130" rx="34" ry="6" fill="#4EA84A"/>
+    <g transform="rotate(-6 76 84)">
+      <ellipse cx="76" cy="84" rx="36" ry="46" fill="#F1ECFF" stroke="#2E2A5C" stroke-width="3"/>
+      <circle cx="62" cy="62" r="6" fill="#9B7BE8"/><circle cx="92" cy="66" r="4" fill="#9B7BE8"/>
+      <circle cx="94" cy="110" r="4" fill="#9B7BE8"/>
+      <polygon points="41,80 58,70 66,82 78,68 90,80 111,72 111,98 41,98" fill="#9B7BE8"/>
+      <circle cx="62" cy="88" r="7" fill="#FFFFFF" stroke="#2E2A5C" stroke-width="2"/>
+      <circle cx="90" cy="88" r="7" fill="#FFFFFF" stroke="#2E2A5C" stroke-width="2"/>
+      <circle cx="63" cy="89" r="3" fill="#2E2A5C"/><circle cx="91" cy="89" r="3" fill="#2E2A5C"/>
+      <path d="M41 80 L58 70 L66 82 L78 68 L90 80 L111 72" fill="none" stroke="#2E2A5C" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="76" cy="84" rx="36" ry="46" fill="none" stroke="#2E2A5C" stroke-width="3"/>
+    </g>
+    <path d="M28 70 Q22 84 28 98 M124 70 Q130 84 124 98" fill="none" stroke="#2E2A5C" stroke-width="2.5" stroke-linecap="round"/>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <!-- Filhote -->
+  <g transform="translate(344 64)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#CDEBFF"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#7BD36B"/>
+    <ellipse cx="76" cy="130" rx="38" ry="6" fill="#4EA84A"/>
+    <g transform="translate(76 84) scale(1.15)"><use xlink:href="#baby"/></g>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <!-- Crescido -->
+  <g transform="translate(506 64)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#CDEBFF"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#7BD36B"/>
+    <ellipse cx="68" cy="130" rx="46" ry="7" fill="#4EA84A"/>
+    <g transform="translate(68 80) scale(0.85)">
+      <use xlink:href="#pet-base"/><use xlink:href="#arms-down"/><use xlink:href="#eyes-open"/>
+      <path d="M-13 15 Q0 28 13 15" fill="none" stroke="#2E2A5C" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <!-- Vestido -->
+  <g transform="translate(668 64)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#CDEBFF"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#7BD36B"/>
+    <ellipse cx="68" cy="130" rx="46" ry="7" fill="#4EA84A"/>
+    <g transform="translate(68 84) scale(0.8)">
+      <use xlink:href="#pet-base"/><use xlink:href="#arms-down"/><use xlink:href="#eyes-open"/>
+      <path d="M-13 15 Q0 28 13 15" fill="none" stroke="#2E2A5C" stroke-width="3" stroke-linecap="round"/>
+      <use xlink:href="#hat"/>
+    </g>
+    <use xlink:href="#star" transform="translate(130 40)" fill="#FFD23F"/>
+    <use xlink:href="#star" transform="translate(20 60) scale(0.8)" fill="#FFFFFF"/>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <g text-anchor="middle" fill="#2E2A5C">
+    <text x="96" y="236" font-size="13">Ovo</text>
+    <text x="96" y="252" font-size="11" font-weight="normal" fill="#5A557F">Começo do jogo</text>
+    <text x="258" y="236" font-size="13">Ovo rachando</text>
+    <text x="258" y="252" font-size="11" font-weight="normal" fill="#5A557F">Perto de evoluir</text>
+    <text x="420" y="236" font-size="13">Filhote</text>
+    <text x="420" y="252" font-size="11" font-weight="normal" fill="#5A557F">Palavras simples</text>
+    <text x="582" y="236" font-size="13">Crescido</text>
+    <text x="582" y="252" font-size="11" font-weight="normal" fill="#5A557F">Frases curtas</text>
+    <text x="744" y="236" font-size="13">Vestido</text>
+    <text x="744" y="252" font-size="11" font-weight="normal" fill="#5A557F">Item equipado</text>
+  </g>
+
+  <!-- ============ LINHA 2: EMOÇÕES (y=270) ============ -->
+  <!-- Com fome -->
+  <g transform="translate(20 270)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#CDEBFF"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#7BD36B"/>
+    <ellipse cx="62" cy="132" rx="46" ry="7" fill="#4EA84A"/>
+    <g transform="translate(62 86) scale(0.8)">
+      <use xlink:href="#pet-base"/><use xlink:href="#arms-down"/><use xlink:href="#eyes-open"/><use xlink:href="#mouth-open"/>
+    </g>
+    <circle cx="100" cy="56" r="3.5" fill="#FFFFFF" stroke="#2E2A5C" stroke-width="2"/>
+    <circle cx="108" cy="46" r="5" fill="#FFFFFF" stroke="#2E2A5C" stroke-width="2"/>
+    <ellipse cx="122" cy="26" rx="24" ry="18" fill="#FFFFFF" stroke="#2E2A5C" stroke-width="2.5"/>
+    <use xlink:href="#apple" transform="translate(122 28) scale(0.45)"/>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <!-- Comendo -->
+  <g transform="translate(182 270)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#CDEBFF"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#7BD36B"/>
+    <ellipse cx="66" cy="132" rx="46" ry="7" fill="#4EA84A"/>
+    <g transform="translate(66 84) scale(0.85)">
+      <use xlink:href="#pet-base"/><use xlink:href="#arms-down"/><use xlink:href="#eyes-happy"/>
+      <path d="M-11 13 Q0 24 11 13" fill="none" stroke="#2E2A5C" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <use xlink:href="#apple" transform="translate(112 100) scale(0.6)"/>
+    <circle cx="124" cy="92" r="8" fill="#CDEBFF"/>
+    <use xlink:href="#star" transform="translate(120 44) scale(0.8)" fill="#FFD23F"/>
+    <use xlink:href="#star" transform="translate(24 52) scale(0.7)" fill="#FFFFFF"/>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <!-- Feliz -->
+  <g transform="translate(344 270)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#CDEBFF"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#7BD36B"/>
+    <ellipse cx="70" cy="132" rx="46" ry="7" fill="#4EA84A"/>
+    <g transform="translate(70 84) scale(0.8)">
+      <use xlink:href="#pet-base"/><use xlink:href="#arms-up"/><use xlink:href="#eyes-happy"/><use xlink:href="#mouth-happy"/>
+    </g>
+    <use xlink:href="#star" transform="translate(20 36) scale(1.1)" fill="#FFD23F"/>
+    <use xlink:href="#star" transform="translate(130 30)" fill="#FFFFFF"/>
+    <use xlink:href="#star" transform="translate(136 84) scale(0.8)" fill="#FFD23F"/>
+    <rect x="34" y="14" width="7" height="7" fill="#FF8FAB" transform="rotate(25 37 17)"/>
+    <circle cx="108" cy="16" r="4" fill="#6CC24A"/>
+    <circle cx="14" cy="90" r="4" fill="#5BC0EB"/>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <!-- Dormindo -->
+  <g transform="translate(506 270)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#4B3FA8"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#3E9A4A"/>
+    <ellipse cx="66" cy="132" rx="46" ry="7" fill="#2F7A3A"/>
+    <circle cx="124" cy="30" r="14" fill="#FFD23F"/>
+    <circle cx="131" cy="26" r="12" fill="#4B3FA8"/>
+    <circle cx="24" cy="26" r="2.5" fill="#FFFFFF"/><circle cx="52" cy="14" r="2" fill="#FFFFFF"/>
+    <circle cx="86" cy="22" r="2" fill="#FFFFFF"/><circle cx="20" cy="66" r="2" fill="#FFFFFF"/>
+    <g transform="translate(66 88) scale(0.8)">
+      <use xlink:href="#pet-base"/><use xlink:href="#arms-down"/><use xlink:href="#eyes-sleep"/><use xlink:href="#mouth-sleep"/>
+    </g>
+    <text x="100" y="64" font-size="14" fill="#FFFFFF">z</text>
+    <text x="110" y="50" font-size="18" fill="#FFFFFF">Z</text>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <!-- Pensando -->
+  <g transform="translate(668 270)"><g clip-path="url(#cell)">
+    <rect width="152" height="150" fill="#CDEBFF"/>
+    <path d="M0 124 Q76 108 152 124 L152 150 L0 150 Z" fill="#7BD36B"/>
+    <ellipse cx="62" cy="132" rx="46" ry="7" fill="#4EA84A"/>
+    <g transform="translate(62 86) scale(0.8)">
+      <use xlink:href="#pet-base"/><use xlink:href="#arms-down"/><use xlink:href="#eyes-think"/><use xlink:href="#mouth-think"/>
+    </g>
+    <circle cx="100" cy="56" r="3.5" fill="#FFFFFF" stroke="#2E2A5C" stroke-width="2"/>
+    <circle cx="108" cy="46" r="5" fill="#FFFFFF" stroke="#2E2A5C" stroke-width="2"/>
+    <ellipse cx="122" cy="26" rx="24" ry="18" fill="#FFFFFF" stroke="#2E2A5C" stroke-width="2.5"/>
+    <text x="122" y="35" font-size="24" fill="#2E2A5C" text-anchor="middle">?</text>
+  </g><rect width="152" height="150" rx="10" fill="none" stroke="#2E2A5C" stroke-width="3"/></g>
+
+  <g text-anchor="middle" fill="#2E2A5C">
+    <text x="96" y="442" font-size="13">Com fome</text>
+    <text x="96" y="458" font-size="11" font-weight="normal" fill="#5A557F">Pede uma palavra</text>
+    <text x="258" y="442" font-size="13">Comendo</text>
+    <text x="258" y="458" font-size="11" font-weight="normal" fill="#5A557F">Acertou a palavra</text>
+    <text x="420" y="442" font-size="13">Feliz</text>
+    <text x="420" y="458" font-size="11" font-weight="normal" fill="#5A557F">Subiu de nível ou fim da rodada</text>
+    <text x="582" y="442" font-size="13">Dormindo</text>
+    <text x="582" y="458" font-size="11" font-weight="normal" fill="#5A557F">Hora de parar por hoje</text>
+    <text x="744" y="442" font-size="13">Pensando</text>
+    <text x="744" y="458" font-size="11" font-weight="normal" fill="#5A557F">Esperando a resposta</text>
+  </g>
+
+  <line x1="20" y1="474" x2="820" y2="474" stroke="#C9C5E0" stroke-width="2"/>
+  <g font-size="12" font-weight="normal" fill="#2E2A5C">
+    <text x="20" y="494">Sugestão de quadro: 120×120 px por estado (ldpi), PNG com fundo transparente.</text>
+    <text x="20" y="510">Olhos, boca e braços são peças separadas, dá para trocar só elas e animar sem redesenhar o corpo.</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjZjU1YjY1ZS0zZmZjLTQ3MzAtYTQwZi02MDFhZjc1OTQ1YzYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJDB9wNdRjw87bVwm3rFfpEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplZGQyZmVkZS1kNTdjLTQ3ZWQtYjg2NS05Y2VlZGNmNGRlOWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoHq9dMD2kT75cUHyapj4dPQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggtMKi5Z7cdKEBH0y7xUG6FUVbd3zdoKkD7t+gITux8xqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGAw0JT201tpoviNxo5EPPQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMC9nem2PfxaF2l9thMDpyhyh4Y0xozr6Qbj5Dnwfz0ZZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUMLZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNmNTViNjVlLTNmZmMtNDczMC1hNDBmLTYwMWFmNzU5NDVjNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE5YmMxNDIzLTY2ZTAtNGZlYy05N2QyLWVmMzRhNTc0MTk2OHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC0wqLlntx0oQEfTLvFQboVRVt3fN2gqQPu36AhO7HzGqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggvJ9EdWKXwYngZCsUyrzWnbz7Q4WS1DfybvpkRTt29jSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggSQX+z/jaBqzWjcIz93y3UJ1tejX0ASDRqD06aTD/wPR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQA0jGOQajE7dL1Kh4exH+NjeGIc0LO84fceE5UJ1hbhG2yA7E3suNMg98OnjrOf55byeH60kLFORvzCfzMoPxGA=</c2pa:manifest></metadata></svg>

@@ -4,13 +4,19 @@
 Only channels listed in channels.json are reachable; only videos seen in those
 listings can be fetched. Usage: ./run.sh  (listens on 0.0.0.0:8080)
 """
-import json, os, re, subprocess, sys, threading, time, urllib.request
+import hmac, json, os, re, subprocess, sys, threading, time, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache")
 YTDLP = os.path.join(HERE, ".venv", "bin", "yt-dlp")
 PORT = int(os.environ.get("PORT", "8080"))
+# Optional shared secret. When set, every request must be /<TOKEN>/..., so the app's
+# server address is simply http://host/<TOKEN> and the app needs no changes.
+# Optional YouTube cookies (Netscape format) to get past the "confirm you're not a bot" block.
+COOKIES = os.path.join(HERE, "cookies.txt")
+COOKIE_ARGS = ["--cookies", COOKIES] if os.path.exists(COOKIES) else []
+TOKEN = os.environ.get("TUBO_TOKEN", "")
 LIST_TTL = 30 * 60
 PER_CHANNEL = 25
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
@@ -71,7 +77,7 @@ def _work(vid):
     try:
         dl = subprocess.run(
             [YTDLP, "-f", "best[height<=480]/bv*[height<=480]+ba/best", "-o", raw,
-             "--no-playlist", "https://www.youtube.com/watch?v=" + vid],
+             "--no-playlist"] + COOKIE_ARGS + [ "https://www.youtube.com/watch?v=" + vid],
             capture_output=True, text=True, timeout=1800)
         src = next((os.path.join(CACHE, f) for f in os.listdir(CACHE)
                     if f.startswith(vid + ".raw.")), None)
@@ -110,6 +116,30 @@ def thumb(vid):
     return open(p, "rb").read()
 
 
+def chan_thumb(cid):
+    """Channel avatar, 64x64 JPEG, cached on disk."""
+    ch = next((c for c in channels() if c["id"] == cid), None)
+    if ch is None:
+        return None
+    p = os.path.join(CACHE, "chan-" + cid + ".jpg")
+    if not os.path.exists(p):
+        out = subprocess.run([YTDLP, "--flat-playlist", "--playlist-items", "0", "-J", ch["url"]],
+                             capture_output=True, text=True, timeout=120)
+        if out.returncode != 0:
+            raise RuntimeError(out.stderr[-300:])
+        url = next((t["url"] for t in json.loads(out.stdout).get("thumbnails", [])
+                    if t.get("id") == "avatar_uncropped"), None)
+        if not url:
+            raise RuntimeError("no avatar")
+        data = urllib.request.urlopen(url, timeout=20).read()
+        r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "-", "-vf", "scale=64:64",
+                            "-f", "mjpeg", "-"], input=data, capture_output=True)
+        if r.returncode != 0:
+            raise RuntimeError("chan thumb")
+        open(p, "wb").write(r.stdout)
+    return open(p, "rb").read()
+
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, fmt, *a):
         sys.stderr.write("%s %s\n" % (self.client_address[0], fmt % a))
@@ -129,9 +159,21 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, _, query = self.path.partition("?")
+        if TOKEN:
+            prefix = "/" + TOKEN
+            if not (path == prefix or path.startswith(prefix + "/")) or \
+                    not hmac.compare_digest(path[:len(prefix)], prefix):
+                return self.send_json({"error": "not found"}, 404)
+            path = path[len(prefix):] or "/"
         try:
             if path == "/channels":
                 return self.send_json([{"id": c["id"], "name": c["name"]} for c in channels()])
+            m = re.match(r"^/chanthumb/([\w-]+)$", path)
+            if m:
+                data = chan_thumb(m.group(1))
+                if data is None:
+                    return self.send_json({"error": "no channel"}, 404)
+                return self.send_bytes(200, data, "image/jpeg", {"Cache-Control": "max-age=86400"})
             m = re.match(r"^/videos/([\w-]+)$", path)
             if m:
                 vids = list_channel(m.group(1))

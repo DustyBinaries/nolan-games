@@ -12,7 +12,7 @@ import org.json.JSONArray;
 
 /** Talks to the relay server over plain HTTP. All methods block: call off the UI thread. */
 public class Api {
-    static final String DEFAULT_SERVER = "http://10.1.1.42:8080";
+    static final String DEFAULT_SERVER = "http://tube.tunnel.ellotecnologia.com/yDLjI9OMHV8JEMAqRQbjYg";
 
     static String server(Context c) {
         return c.getSharedPreferences("tubo", 0).getString("server", DEFAULT_SERVER);
@@ -44,6 +44,11 @@ public class Api {
     static String state(Context c, String prefix, String id) throws Exception {
         String s = new String(get(server(c) + "/" + prefix + "/" + id), "UTF-8");
         return new org.json.JSONObject(s).getString("state");
+    }
+
+    static Bitmap chanThumb(Context c, String id) throws Exception {
+        byte[] b = get(server(c) + "/chanthumb/" + id);
+        return BitmapFactory.decodeByteArray(b, 0, b.length);
     }
 
     static Bitmap thumb(Context c, String id) throws Exception {

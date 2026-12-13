@@ -1,5 +1,13 @@
 [
   {"id": "galinha", "name": "Galinha Pintadinha", "url": "https://www.youtube.com/@GalinhaPintadinha/videos"},
   {"id": "monica", "name": "Turma da Monica", "url": "https://www.youtube.com/@TurmadaMonica/videos"},
-  {"id": "ted", "name": "TED-Ed", "url": "https://www.youtube.com/@TEDEd/videos"}
+  {"id": "ted", "name": "TED-Ed", "url": "https://www.youtube.com/@TEDEd/videos"},
+  {"id": "binho", "name": "Binho Vlogs", "url": "https://www.youtube.com/@binhovlogs07/videos"},
+  {"id": "velhote", "name": "Velhote Craft", "url": "https://www.youtube.com/@VelhoteCraft/videos"},
+  {"id": "cadres", "name": "Cadres Player", "url": "https://www.youtube.com/@CadresPlayer/videos"},
+  {"id": "xmarcelo", "name": "xMarcelo", "url": "https://www.youtube.com/@xMarcelo/videos"},
+  {"id": "lipao", "name": "Lipao Gamer", "url": "https://www.youtube.com/@LipaoGamer/videos"},
+  {"id": "hafu", "name": "Hafu", "url": "https://www.youtube.com/@hafu/videos"},
+  {"id": "celojr", "name": "Celo Jr", "url": "https://www.youtube.com/@celojr/videos"},
+  {"id": "silverblox", "name": "SilverBlox", "url": "https://www.youtube.com/@SilverBlox_/videos"}
 ]
